@@ -449,6 +449,13 @@ models:
         type: simple
         label: Average Assignment Score
         agg: average
+      - name: max_assignment_score
+        description: "Highest student-level average assignment score."
+        type: simple
+        label: Maximum Assignment Score
+        agg: max
+        expr: avg_assignment_score
+
       - name: discussion_posts
         type: simple
         label: Discussion Posts
