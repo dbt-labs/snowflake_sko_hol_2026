@@ -478,6 +478,25 @@ models:
         label: Student Count
         agg: count
         expr: STUDENT_ID
+      - name: max_assignment_score
+        description: "Highest student average assignment score in the selected group."
+        type: simple
+        label: Maximum Assignment Score
+        agg: max
+        expr: avg_assignment_score
+      - name: min_assignment_score
+        description: "Lowest student average assignment score in the selected group."
+        type: simple
+        label: Minimum Assignment Score
+        agg: min
+        expr: avg_assignment_score
+      - name: gpa_to_completion_rate_ratio
+        description: "Average current GPA divided by average course completion rate, using the completion rate's stored scale."
+        type: ratio
+        label: GPA to Course Completion Rate Ratio
+        numerator: current_gpa
+        denominator: course_completion_rate
+
 
   - name: vw_hed_data_quality
     description: "Data quality monitoring dashboard providing completeness, validity, uniqueness, freshness, and anomaly detection metrics. Single-row summary with composite quality score and status."
